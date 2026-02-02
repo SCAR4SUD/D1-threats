@@ -1,0 +1,674 @@
+{
+    "privacy_threats": {
+        "vehicle_identifiers": {
+            "category": "Vehicle Identifiers",
+            "threats": [
+                {
+                    "id": "L1.1",
+                    "type": "Linkability",
+                    "description": "Linkage of short-term pseudonyms across sessions by timing or location"
+                },
+                {
+                    "id": "L1.2",
+                    "type": "Linkability",
+                    "description": "Backend correlates pseudonym certificates to real identity"
+                },
+                {
+                    "id": "L1.3",
+                    "type": "Linkability",
+                    "description": "Reuse of MAC addresses allows persistent tracking"
+                },
+                {
+                    "id": "I1.1",
+                    "type": "Identifiability",
+                    "description": "Pseudonym certificates leaked during provisioning"
+                },
+                {
+                    "id": "I1.2",
+                    "type": "Identifiability",
+                    "description": "Inspection of certificate content reveals unique device attributes"
+                },
+                {
+                    "id": "I1.3",
+                    "type": "Identifiability",
+                    "description": "Broadcast of static hardware identifiers in V2X messages"
+                },
+                {
+                    "id": "N1.1",
+                    "type": "Non-repudiation",
+                    "description": "Lack of evidence linking actions to a specific identifier"
+                },
+                {
+                    "id": "N1.2",
+                    "type": "Non-repudiation",
+                    "description": "Insufficient logging of pseudonym changes"
+                },
+                {
+                    "id": "N1.3",
+                    "type": "Non-repudiation",
+                    "description": "Third party unable to confirm identifier used in an event"
+                },
+                {
+                    "id": "D1.1",
+                    "type": "Detectability",
+                    "description": "Passive observer detects device presence via identifiers"
+                },
+                {
+                    "id": "D1.2",
+                    "type": "Detectability",
+                    "description": "RSU logs list all certificate fingerprints seen"
+                },
+                {
+                    "id": "D1.3",
+                    "type": "Detectability",
+                    "description": "Certificate fields visible even in encrypted sessions"
+                },
+                {
+                    "id": "N1.4",
+                    "type": "Non-repudiation",
+                    "description": "Misleading interface prevents revocation verification"
+                },
+                {
+                    "id": "N1.5",
+                    "type": "Non-repudiation",
+                    "description": "Malicious node denies use of specific pseudonym"
+                },
+                {
+                    "id": "N1.6",
+                    "type": "Non-repudiation",
+                    "description": "Users unaware of identifier rotation schedule"
+                }
+            ]
+        },
+        "location_information": {
+            "category": "Location Information",
+            "threats": [
+                {
+                    "id": "L2.1",
+                    "type": "Linkability",
+                    "description": "Movement patterns linked across different days"
+                },
+                {
+                    "id": "L2.2",
+                    "type": "Linkability",
+                    "description": "RSU maps trajectory of vehicle using timestamps"
+                },
+                {
+                    "id": "L2.3",
+                    "type": "Linkability",
+                    "description": "GNSS traces matched to home/workplace"
+                },
+                {
+                    "id": "I2.1",
+                    "type": "Identifiability",
+                    "description": "Cross-correlation of GPS and radio signal allows identification"
+                },
+                {
+                    "id": "I2.2",
+                    "type": "Identifiability",
+                    "description": "Frequent location reports tied to user account"
+                },
+                {
+                    "id": "I2.3",
+                    "type": "Identifiability",
+                    "description": "Infrequent pseudonym changes expose location-linked identity"
+                },
+                {
+                    "id": "N2.1",
+                    "type": "Non-repudiation",
+                    "description": "Vague location granularity makes auditing impossible"
+                },
+                {
+                    "id": "N2.2",
+                    "type": "Non-repudiation",
+                    "description": "System cannot resolve which message came from which zone"
+                },
+                {
+                    "id": "N2.3",
+                    "type": "Non-repudiation",
+                    "description": "RSU cannot attribute location to pseudonym during incident"
+                },
+                {
+                    "id": "D2.1",
+                    "type": "Detectability",
+                    "description": "Presence inferred from V2X messages"
+                },
+                {
+                    "id": "D2.2",
+                    "type": "Detectability",
+                    "description": "Signal strength analysis reveals proximity"
+                },
+                {
+                    "id": "D2.3",
+                    "type": "Detectability",
+                    "description": "Location info visible in beacon without encryption"
+                },
+                {
+                    "id": "D2.4",
+                    "type": "Detectability",
+                    "description": "RSU records real-time traces without consent"
+                },
+                {
+                    "id": "D2.5",
+                    "type": "Detectability",
+                    "description": "Traffic cameras linked with location logs"
+                },
+                {
+                    "id": "D2.6",
+                    "type": "Detectability",
+                    "description": "Encrypted payloads leak GPS via compression side-channels"
+                },
+                {
+                    "id": "U2.1",
+                    "type": "Unawareness",
+                    "description": "User not informed that location is transmitted every 100ms"
+                },
+                {
+                    "id": "U2.2",
+                    "type": "Unawareness",
+                    "description": "Privacy policy lacks opt-out for RSU collection"
+                },
+                {
+                    "id": "U2.3",
+                    "type": "Unawareness",
+                    "description": "Interface obscures that location tracking is enabled"
+                }
+            ]
+        },
+        "communication_metadata": {
+            "category": "Communication Metadata",
+            "threats": [
+                {
+                    "id": "L3.1",
+                    "type": "Linkability",
+                    "description": "RSU infers routine routes from timing"
+                },
+                {
+                    "id": "L3.2",
+                    "type": "Linkability",
+                    "description": "Linkage of vehicle metadata via session intervals"
+                },
+                {
+                    "id": "L3.3",
+                    "type": "Linkability",
+                    "description": "Cloud sees regular uploads from the same ID"
+                },
+                {
+                    "id": "I3.1",
+                    "type": "Identifiability",
+                    "description": "Timing of messages reveals vehicle identity"
+                },
+                {
+                    "id": "I3.2",
+                    "type": "Identifiability",
+                    "description": "Message size correlated to user profile"
+                },
+                {
+                    "id": "I3.3",
+                    "type": "Identifiability",
+                    "description": "Session establishment metadata shows origin vehicle type"
+                },
+                {
+                    "id": "N3.1",
+                    "type": "Non-repudiation",
+                    "description": "Insufficient metadata signing for accountability"
+                },
+                {
+                    "id": "N3.2",
+                    "type": "Non-repudiation",
+                    "description": "Metadata deleted before correlation by authority"
+                },
+                {
+                    "id": "N3.3",
+                    "type": "Non-repudiation",
+                    "description": "No proof that message was sent by tracked vehicle"
+                },
+                {
+                    "id": "D3.1",
+                    "type": "Detectability",
+                    "description": "Observer counts message frequency per vehicle"
+                },
+                {
+                    "id": "D3.2",
+                    "type": "Detectability",
+                    "description": "Pattern of communications reveals service usage"
+                },
+                {
+                    "id": "D3.3",
+                    "type": "Detectability",
+                    "description": "Inference of parked vehicle from silence"
+                },
+                {
+                    "id": "D3.4",
+                    "type": "Detectability",
+                    "description": "Metadata included in every broadcast"
+                },
+                {
+                    "id": "D3.5",
+                    "type": "Detectability",
+                    "description": "Timing differences hint encryption or priority class"
+                },
+                {
+                    "id": "D3.6",
+                    "type": "Detectability",
+                    "description": "Inter-packet gaps signal vehicle state"
+                },
+                {
+                    "id": "U3.1",
+                    "type": "Unawareness",
+                    "description": "User cannot disable metadata transmission"
+                },
+                {
+                    "id": "U3.2",
+                    "type": "Unawareness",
+                    "description": "No control over RSU re-transmissions"
+                },
+                {
+                    "id": "U3.3",
+                    "type": "Unawareness",
+                    "description": "Unclear retention time of logged metadata"
+                }
+            ]
+        },
+        "user_behavior_and_preferences": {
+            "category": "User Behavior & Preferences",
+            "threats": [
+                {
+                    "id": "L4.1",
+                    "type": "Linkability",
+                    "description": "Profile linked via infotainment and V2X services"
+                },
+                {
+                    "id": "L4.2",
+                    "type": "Linkability",
+                    "description": "Usage logs map driving style to pseudonym"
+                },
+                {
+                    "id": "L4.3",
+                    "type": "Linkability",
+                    "description": "Re-identification via personalized configuration"
+                },
+                {
+                    "id": "I4.1",
+                    "type": "Identifiability",
+                    "description": "Navigation preferences leak identity"
+                },
+                {
+                    "id": "I4.2",
+                    "type": "Identifiability",
+                    "description": "Frequent destination requests linked to user"
+                },
+                {
+                    "id": "I4.3",
+                    "type": "Identifiability",
+                    "description": "Configuration patterns identifiable in message payloads"
+                },
+                {
+                    "id": "N4.1",
+                    "type": "Non-repudiation",
+                    "description": "No audit trail linking behavior to account"
+                },
+                {
+                    "id": "N4.2",
+                    "type": "Non-repudiation",
+                    "description": "Driver profile use is not logged"
+                },
+                {
+                    "id": "N4.3",
+                    "type": "Non-repudiation",
+                    "description": "Lack of binding between user action and profile"
+                },
+                {
+                    "id": "D4.1",
+                    "type": "Detectability",
+                    "description": "Pattern of interface use reveals private habits"
+                },
+                {
+                    "id": "D4.2",
+                    "type": "Detectability",
+                    "description": "Log entries indirectly reveal preferences"
+                },
+                {
+                    "id": "D4.3",
+                    "type": "Detectability",
+                    "description": "Use of specific app functions visible in network logs"
+                },
+                {
+                    "id": "U4.1",
+                    "type": "Unawareness",
+                    "description": "Users not told their habits are logged"
+                },
+                {
+                    "id": "U4.2",
+                    "type": "Unawareness",
+                    "description": "Consent banner hidden or default opt-in"
+                },
+                {
+                    "id": "U4.3",
+                    "type": "Unawareness",
+                    "description": "No privacy dashboard to review data usage"
+                },
+                {
+                    "id": "N4.4",
+                    "type": "Non-repudiation",
+                    "description": "User denies preference selected despite logs"
+                },
+                {
+                    "id": "N4.5",
+                    "type": "Non-repudiation",
+                    "description": "System allows profile use without authentication"
+                },
+                {
+                    "id": "N4.6",
+                    "type": "Non-repudiation",
+                    "description": "Absence of notification for remote profile access"
+                }
+            ]
+        },
+        "transmitted_message_content": {
+            "category": "Transmitted Message Content",
+            "threats": [
+                {
+                    "id": "I5.1",
+                    "type": "Identifiability",
+                    "description": "Message contains unredacted vehicle ID"
+                },
+                {
+                    "id": "I5.2",
+                    "type": "Identifiability",
+                    "description": "Contents include non-essential user data"
+                },
+                {
+                    "id": "I5.3",
+                    "type": "Identifiability",
+                    "description": "Certificate chain embedded in message reveals identity"
+                },
+                {
+                    "id": "D5.1",
+                    "type": "Detectability",
+                    "description": "Message content visible to passive listener"
+                },
+                {
+                    "id": "D5.2",
+                    "type": "Detectability",
+                    "description": "Unencrypted payload includes VIN"
+                },
+                {
+                    "id": "D5.3",
+                    "type": "Detectability",
+                    "description": "Content encoding leaks type of application"
+                },
+                {
+                    "id": "D5.4",
+                    "type": "Detectability",
+                    "description": "Beacons transmit cleartext data"
+                },
+                {
+                    "id": "D5.5",
+                    "type": "Detectability",
+                    "description": "No segmentation of sensitive vs. public fields"
+                },
+                {
+                    "id": "D5.6",
+                    "type": "Detectability",
+                    "description": "Optional fields filled by default"
+                },
+                {
+                    "id": "U5.1",
+                    "type": "Unawareness",
+                    "description": "No option to limit what data is shared"
+                },
+                {
+                    "id": "U5.2",
+                    "type": "Unawareness",
+                    "description": "Format not explained in user settings"
+                },
+                {
+                    "id": "U5.3",
+                    "type": "Unawareness",
+                    "description": "Consent not enforced per-message"
+                }
+            ]
+        },
+        "log_data_with_personal_context": {
+            "category": "Log Data with Personal Context",
+            "threats": [
+                {
+                    "id": "L6.1",
+                    "type": "Linkability",
+                    "description": "Same log token reused across user sessions"
+                },
+                {
+                    "id": "L6.2",
+                    "type": "Linkability",
+                    "description": "Logs correlated across domains"
+                },
+                {
+                    "id": "L6.3",
+                    "type": "Linkability",
+                    "description": "Debug logs link user identity and location"
+                },
+                {
+                    "id": "I6.1",
+                    "type": "Identifiability",
+                    "description": "Logs store identifiable queries"
+                },
+                {
+                    "id": "I6.2",
+                    "type": "Identifiability",
+                    "description": "Unencrypted log transfer reveals personal data"
+                },
+                {
+                    "id": "I6.3",
+                    "type": "Identifiability",
+                    "description": "Diagnostics leak user IDs to cloud"
+                },
+                {
+                    "id": "N6.1",
+                    "type": "Non-repudiation",
+                    "description": "Anonymized log lacks sender reference"
+                },
+                {
+                    "id": "N6.2",
+                    "type": "Non-repudiation",
+                    "description": "Logs modified without trace"
+                },
+                {
+                    "id": "N6.3",
+                    "type": "Non-repudiation",
+                    "description": "Deletion of key attribution fields"
+                },
+                {
+                    "id": "D6.1",
+                    "type": "Detectability",
+                    "description": "RSU observer matches logs to vehicle"
+                },
+                {
+                    "id": "D6.2",
+                    "type": "Detectability",
+                    "description": "Offline analysis links logs to driver"
+                },
+                {
+                    "id": "D6.3",
+                    "type": "Detectability",
+                    "description": "Third-party access to raw logs"
+                },
+                {
+                    "id": "D6.4",
+                    "type": "Detectability",
+                    "description": "Plaintext export of logged location"
+                },
+                {
+                    "id": "D6.5",
+                    "type": "Detectability",
+                    "description": "Log storage has no access control"
+                },
+                {
+                    "id": "D6.6",
+                    "type": "Detectability",
+                    "description": "Timestamps indirectly reveal usage patterns"
+                },
+                {
+                    "id": "U6.1",
+                    "type": "Unawareness",
+                    "description": "No option to disable logging"
+                },
+                {
+                    "id": "U6.2",
+                    "type": "Unawareness",
+                    "description": "Users unaware of what logs are kept"
+                },
+                {
+                    "id": "U6.3",
+                    "type": "Unawareness",
+                    "description": "Logs kept beyond retention period"
+                },
+                {
+                    "id": "N6.4",
+                    "type": "Non-repudiation",
+                    "description": "User repudiates diagnostic log contents"
+                },
+                {
+                    "id": "N6.5",
+                    "type": "Non-repudiation",
+                    "description": "System allows falsification of activity"
+                },
+                {
+                    "id": "N6.6",
+                    "type": "Non-repudiation",
+                    "description": "Log access without audit trail"
+                }
+            ]
+        },
+        "ota_update_records": {
+            "category": "OTA Update Records",
+            "threats": [
+                {
+                    "id": "D7.1",
+                    "type": "Detectability",
+                    "description": "Update metadata leaks vehicle model and config"
+                },
+                {
+                    "id": "D7.2",
+                    "type": "Detectability",
+                    "description": "Public logs show version history"
+                },
+                {
+                    "id": "D7.3",
+                    "type": "Detectability",
+                    "description": "Update requests traceable to unique ID"
+                },
+                {
+                    "id": "U7.1",
+                    "type": "Unawareness",
+                    "description": "No user control over update schedule"
+                },
+                {
+                    "id": "U7.2",
+                    "type": "Unawareness",
+                    "description": "Inadequate notice before update"
+                },
+                {
+                    "id": "U7.3",
+                    "type": "Unawareness",
+                    "description": "Settings changed without explicit consent"
+                }
+            ]
+        },
+        "cloud_linked_identifiers": {
+            "category": "Cloud-Linked Identifiers",
+            "threats": [
+                {
+                    "id": "L8.1",
+                    "type": "Linkability",
+                    "description": "Cloud session ID reused across services"
+                },
+                {
+                    "id": "L8.2",
+                    "type": "Linkability",
+                    "description": "Upload timestamps link multiple identifiers"
+                },
+                {
+                    "id": "L8.3",
+                    "type": "Linkability",
+                    "description": "Third-party analytics tags shared across apps"
+                },
+                {
+                    "id": "I8.1",
+                    "type": "Identifiability",
+                    "description": "Identity tokens exposed in request URLs"
+                },
+                {
+                    "id": "I8.2",
+                    "type": "Identifiability",
+                    "description": "Certificate fingerprint used as account key"
+                },
+                {
+                    "id": "I8.3",
+                    "type": "Identifiability",
+                    "description": "Unique device ID mapped to user name"
+                },
+                {
+                    "id": "N8.1",
+                    "type": "Non-repudiation",
+                    "description": "Inability to trace request to cloud-linked account"
+                },
+                {
+                    "id": "N8.2",
+                    "type": "Non-repudiation",
+                    "description": "Multiple identities stored with missing linkage evidence"
+                },
+                {
+                    "id": "N8.3",
+                    "type": "Non-repudiation",
+                    "description": "Logs contain conflicting identifiers"
+                },
+                {
+                    "id": "D8.1",
+                    "type": "Detectability",
+                    "description": "Request patterns reveal user account behavior"
+                },
+                {
+                    "id": "D8.2",
+                    "type": "Detectability",
+                    "description": "Unencrypted API call shows account ID"
+                },
+                {
+                    "id": "D8.3",
+                    "type": "Detectability",
+                    "description": "Packet capture reveals authentication scheme"
+                },
+                {
+                    "id": "U8.1",
+                    "type": "Unawareness",
+                    "description": "Users unaware of persistent backend linkage"
+                },
+                {
+                    "id": "U8.2",
+                    "type": "Unawareness",
+                    "description": "Consent not required for cloud integration"
+                },
+                {
+                    "id": "U8.3",
+                    "type": "Unawareness",
+                    "description": "Account deletion does not revoke tokens"
+                },
+                {
+                    "id": "N8.4",
+                    "type": "Non-repudiation",
+                    "description": "User denies cloud activity record"
+                },
+                {
+                    "id": "N8.5",
+                    "type": "Non-repudiation",
+                    "description": "Cloud revocation records are missing"
+                },
+                {
+                    "id": "N8.6",
+                    "type": "Non-repudiation",
+                    "description": "System logs deny user's unlinking attempt"
+                }
+            ]
+        }
+    }
+}

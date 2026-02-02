@@ -1,0 +1,714 @@
+{
+    "security_threats": {
+      "cryptographic_keys": {
+        "category": "Cryptographic Keys",
+        "threats": [
+          {
+            "id": "S1.1",
+            "type": "Spoofing",
+            "description": "Impersonation using stolen keys from a compromised TPM"
+          },
+          {
+            "id": "S1.2",
+            "type": "Spoofing",
+            "description": "Use of leaked session keys to forge V2X messages"
+          },
+          {
+            "id": "S1.3",
+            "type": "Spoofing",
+            "description": "Replay of signed messages using extracted keys"
+          },
+          {
+            "id": "T1.1",
+            "type": "Tampering",
+            "description": "Attacker modifies stored key material to alter message signing results"
+          },
+          {
+            "id": "T1.2",
+            "type": "Tampering",
+            "description": "Injection of unauthorised keys into HSM key store"
+          },
+          {
+            "id": "T1.3",
+            "type": "Tampering",
+            "description": "Manipulation of key lifecycle states (e.g., reuse of expired keys)"
+          },
+          {
+            "id": "I1.1",
+            "type": "Information Disclosure",
+            "description": "Side-channel attack (e.g., timing analysis) leaks key usage patterns"
+          },
+          {
+            "id": "I1.2",
+            "type": "Information Disclosure",
+            "description": "Exploiting weak key isolation to access key material from another process"
+          },
+          {
+            "id": "I1.3",
+            "type": "Information Disclosure",
+            "description": "Debug interface allows reading sensitive keys in cleartext"
+          }
+        ]
+      },
+      "device_identity": {
+        "category": "Device Identity",
+        "threats": [
+          {
+            "id": "S2.1",
+            "type": "Spoofing",
+            "description": "Cloning of device certificates enables identity spoofing"
+          },
+          {
+            "id": "S2.2",
+            "type": "Spoofing",
+            "description": "Fake RSU presents itself as a trusted node using forged identity"
+          },
+          {
+            "id": "S2.3",
+            "type": "Spoofing",
+            "description": "Impersonation of another vehicle to manipulate traffic behaviour"
+          },
+          {
+            "id": "T2.1",
+            "type": "Tampering",
+            "description": "Flash memory tampering replaces valid identity credentials"
+          },
+          {
+            "id": "T2.2",
+            "type": "Tampering",
+            "description": "Substitution of identity with revoked certificates"
+          },
+          {
+            "id": "T2.3",
+            "type": "Tampering",
+            "description": "Memory corruption leads to altered identity representation"
+          },
+          {
+            "id": "R2.1",
+            "type": "Repudiation",
+            "description": "Device denies previously authenticated communications using forged logs"
+          },
+          {
+            "id": "R2.2",
+            "type": "Repudiation",
+            "description": "Deletion of access records prevents accountability for actions"
+          },
+          {
+            "id": "R2.3",
+            "type": "Repudiation",
+            "description": "Rollback of identity state using outdated firmware"
+          },
+          {
+            "id": "I2.1",
+            "type": "Information Disclosure",
+            "description": "Identity data is leaked through unsecured V2X broadcasts"
+          },
+          {
+            "id": "I2.2",
+            "type": "Information Disclosure",
+            "description": "Misconfigured communication interface exposes identifiers"
+          },
+          {
+            "id": "I2.3",
+            "type": "Information Disclosure",
+            "description": "Certificate chain inspection reveals persistent identifiers"
+          },
+          {
+            "id": "E2.1",
+            "type": "Elevation of Privilege",
+            "description": "An attacker exploits driver vulnerabilities to replace the legitimate identity"
+          },
+          {
+            "id": "E2.2",
+            "type": "Elevation of Privilege",
+            "description": "Elevated privileges allow access to protected identity registers"
+          },
+          {
+            "id": "E2.3",
+            "type": "Elevation of Privilege",
+            "description": "Misuse of system APIs enables overwriting trusted identity fields"
+          }
+        ]
+      },
+      "authentication_credentials": {
+        "category": "Authentication Credentials",
+        "threats": [
+          {
+            "id": "S3.1",
+            "type": "Spoofing",
+            "description": "Replay attack using intercepted authentication tokens"
+          },
+          {
+            "id": "S3.2",
+            "type": "Spoofing",
+            "description": "Credentials harvested from memory during execution"
+          },
+          {
+            "id": "S3.3",
+            "type": "Spoofing",
+            "description": "Attacker reuses TLS session ticket to impersonate vehicle"
+          },
+          {
+            "id": "T3.1",
+            "type": "Tampering",
+            "description": "Modification of credentials during OTA update"
+          },
+          {
+            "id": "T3.2",
+            "type": "Tampering",
+            "description": "Credential substitution in TPM NVRAM"
+          },
+          {
+            "id": "T3.3",
+            "type": "Tampering",
+            "description": "MITM alters session handshake credentials"
+          },
+          {
+            "id": "I3.1",
+            "type": "Information Disclosure",
+            "description": "Credentials exfiltrated via compromised diagnostic interface"
+          },
+          {
+            "id": "I3.2",
+            "type": "Information Disclosure",
+            "description": "Insecure credential provisioning reveals password/PIN"
+          },
+          {
+            "id": "I3.3",
+            "type": "Information Disclosure",
+            "description": "Logging of credentials in debug output"
+          }
+        ]
+      },
+      "secure_boot_measures": {
+        "category": "Secure Boot Measures",
+        "threats": [
+          {
+            "id": "S4.1",
+            "type": "Spoofing",
+            "description": "Falsified boot signature accepted due to bypassed verification"
+          },
+          {
+            "id": "S4.2",
+            "type": "Spoofing",
+            "description": "Injection of signed but malicious firmware"
+          },
+          {
+            "id": "S4.3",
+            "type": "Spoofing",
+            "description": "Use of obsolete trusted root to fake boot integrity"
+          },
+          {
+            "id": "T4.1",
+            "type": "Tampering",
+            "description": "Firmware image tampering prior to installation"
+          },
+          {
+            "id": "T4.2",
+            "type": "Tampering",
+            "description": "Boot configuration modified to disable secure boot"
+          },
+          {
+            "id": "T4.3",
+            "type": "Tampering",
+            "description": "Integrity check bypassed via firmware patching"
+          },
+          {
+            "id": "I4.1",
+            "type": "Information Disclosure",
+            "description": "Debug access leaks boot measurements"
+          },
+          {
+            "id": "I4.2",
+            "type": "Information Disclosure",
+            "description": "Unprotected boot logs expose system state"
+          },
+          {
+            "id": "I4.3",
+            "type": "Information Disclosure",
+            "description": "Timing attacks reveal firmware branching based on verification"
+          }
+        ]
+      },
+      "v2x_messages": {
+        "category": "V2X Messages (Signed & Encrypted)",
+        "threats": [
+          {
+            "id": "S5.1",
+            "type": "Spoofing",
+            "description": "Attacker replays a previously valid message"
+          },
+          {
+            "id": "S5.2",
+            "type": "Spoofing",
+            "description": "Fabrication of a signed message using compromised keys"
+          },
+          {
+            "id": "S5.3",
+            "type": "Spoofing",
+            "description": "Use of spoofed vehicle ID in signed payload"
+          },
+          {
+            "id": "T5.1",
+            "type": "Tampering",
+            "description": "Bit-level tampering of message payload after encryption"
+          },
+          {
+            "id": "T5.2",
+            "type": "Tampering",
+            "description": "Modification of message headers to redirect routing"
+          },
+          {
+            "id": "T5.3",
+            "type": "Tampering",
+            "description": "Injection of false timestamp or GPS data"
+          },
+          {
+            "id": "I5.1",
+            "type": "Information Disclosure",
+            "description": "Extraction of plaintext fields due to partial encryption"
+          },
+          {
+            "id": "I5.2",
+            "type": "Information Disclosure",
+            "description": "Leakage of sender ID in signed message metadata"
+          },
+          {
+            "id": "I5.3",
+            "type": "Information Disclosure",
+            "description": "Misconfigured encryption leaves safety data in cleartext"
+          }
+        ]
+      },
+      "secure_communication_channels": {
+        "category": "Secure Communication Channels",
+        "threats": [
+          {
+            "id": "S6.1",
+            "type": "Spoofing",
+            "description": "Spoofed RSU initiates V2I communication with forged certificate"
+          },
+          {
+            "id": "S6.2",
+            "type": "Spoofing",
+            "description": "Replay of valid session setup handshake"
+          },
+          {
+            "id": "S6.3",
+            "type": "Spoofing",
+            "description": "Impersonation using a cloned MAC address"
+          },
+          {
+            "id": "T6.1",
+            "type": "Tampering",
+            "description": "Injection of corrupted packets into encrypted channel"
+          },
+          {
+            "id": "T6.2",
+            "type": "Tampering",
+            "description": "Protocol downgrade attack disables encryption"
+          },
+          {
+            "id": "T6.3",
+            "type": "Tampering",
+            "description": "Modification of handshake parameters"
+          },
+          {
+            "id": "R6.1",
+            "type": "Repudiation",
+            "description": "Session logs are tampered to erase malicious exchange"
+          },
+          {
+            "id": "R6.2",
+            "type": "Repudiation",
+            "description": "Device claims no prior connection to deny misbehaviour"
+          },
+          {
+            "id": "R6.3",
+            "type": "Repudiation",
+            "description": "Logs modified to reflect false peer identities"
+          },
+          {
+            "id": "I6.1",
+            "type": "Information Disclosure",
+            "description": "Passive eavesdropping on DSRC channel"
+          },
+          {
+            "id": "I6.2",
+            "type": "Information Disclosure",
+            "description": "Leakage through unencrypted control messages"
+          },
+          {
+            "id": "I6.3",
+            "type": "Information Disclosure",
+            "description": "Key reuse exposes communication pattern"
+          },
+          {
+            "id": "D6.1",
+            "type": "Denial of Service",
+            "description": "Radio jamming prevents message exchange"
+          },
+          {
+            "id": "D6.2",
+            "type": "Denial of Service",
+            "description": "Flooding the communication stack with fake packets"
+          },
+          {
+            "id": "D6.3",
+            "type": "Denial of Service",
+            "description": "Repeated session renegotiation causes channel instability"
+          },
+          {
+            "id": "E6.1",
+            "type": "Elevation of Privilege",
+            "description": "Exploiting buffer overflow in channel handler"
+          },
+          {
+            "id": "E6.2",
+            "type": "Elevation of Privilege",
+            "description": "Privilege escalation via crafted packet injection"
+          },
+          {
+            "id": "E6.3",
+            "type": "Elevation of Privilege",
+            "description": "Compromise of network stack to gain control of communication"
+          }
+        ]
+      },
+      "middleware_interfaces": {
+        "category": "Middleware Interfaces",
+        "threats": [
+          {
+            "id": "S7.1",
+            "type": "Spoofing",
+            "description": "Exploit causes impersonation through API misuse"
+          },
+          {
+            "id": "S7.2",
+            "type": "Spoofing",
+            "description": "Spoofed input triggers fake cryptographic request"
+          },
+          {
+            "id": "S7.3",
+            "type": "Spoofing",
+            "description": "Unauthorised API call mimics legitimate service"
+          },
+          {
+            "id": "T7.1",
+            "type": "Tampering",
+            "description": "Modification of parameters in transit to middleware functions"
+          },
+          {
+            "id": "T7.2",
+            "type": "Tampering",
+            "description": "Overwriting API configuration to redirect keys"
+          },
+          {
+            "id": "T7.3",
+            "type": "Tampering",
+            "description": "Tampering with internal buffers before signing"
+          },
+          {
+            "id": "R7.1",
+            "type": "Repudiation",
+            "description": "Request logs deleted or altered to hide misuse"
+          },
+          {
+            "id": "R7.2",
+            "type": "Repudiation",
+            "description": "Non-repudiation lost due to silent API failure"
+          },
+          {
+            "id": "R7.3",
+            "type": "Repudiation",
+            "description": "Invocation record spoofed to create audit gaps"
+          },
+          {
+            "id": "I7.1",
+            "type": "Information Disclosure",
+            "description": "Response leaks sensitive cryptographic data"
+          },
+          {
+            "id": "I7.2",
+            "type": "Information Disclosure",
+            "description": "Unauthenticated endpoint returns internal state"
+          },
+          {
+            "id": "I7.3",
+            "type": "Information Disclosure",
+            "description": "Input/output logs inadvertently expose data"
+          },
+          {
+            "id": "D7.1",
+            "type": "Denial of Service",
+            "description": "Resource exhaustion via malformed API calls"
+          },
+          {
+            "id": "D7.2",
+            "type": "Denial of Service",
+            "description": "API flooding causes denial of key operations"
+          },
+          {
+            "id": "D7.3",
+            "type": "Denial of Service",
+            "description": "Thread starvation blocks V2X signing"
+          },
+          {
+            "id": "E7.1",
+            "type": "Elevation of Privilege",
+            "description": "API injection leads to arbitrary code execution"
+          },
+          {
+            "id": "E7.2",
+            "type": "Elevation of Privilege",
+            "description": "Middleware misconfiguration allows privilege escalation"
+          },
+          {
+            "id": "E7.3",
+            "type": "Elevation of Privilege",
+            "description": "Exploitation of race conditions in key management logic"
+          }
+        ]
+      },
+      "logging_and_audit_records": {
+        "category": "Logging and Audit Records",
+        "threats": [
+          {
+            "id": "T8.1",
+            "type": "Tampering",
+            "description": "Log file tampering to remove attack traces"
+          },
+          {
+            "id": "T8.2",
+            "type": "Tampering",
+            "description": "Log rotation settings modified to prevent persistence"
+          },
+          {
+            "id": "T8.3",
+            "type": "Tampering",
+            "description": "Injection of misleading entries to misattribute actions"
+          },
+          {
+            "id": "R8.1",
+            "type": "Repudiation",
+            "description": "Deletion of logs disables attribution"
+          },
+          {
+            "id": "R8.2",
+            "type": "Repudiation",
+            "description": "Timestamp manipulation to evade detection"
+          },
+          {
+            "id": "R8.3",
+            "type": "Repudiation",
+            "description": "False denial of past actions despite evidence"
+          },
+          {
+            "id": "I8.1",
+            "type": "Information Disclosure",
+            "description": "Logs stored unencrypted and accessed via USB"
+          },
+          {
+            "id": "I8.2",
+            "type": "Information Disclosure",
+            "description": "Remote diagnostics tool reads sensitive logs"
+          },
+          {
+            "id": "I8.3",
+            "type": "Information Disclosure",
+            "description": "Log aggregation server leaks context via misconfiguration"
+          }
+        ]
+      },
+      "key_management_infrastructure": {
+        "category": "Key Management Infrastructure",
+        "threats": [
+          {
+            "id": "S9.1",
+            "type": "Spoofing",
+            "description": "Impersonation of CA to issue rogue certificates"
+          },
+          {
+            "id": "S9.2",
+            "type": "Spoofing",
+            "description": "Reuse of registration token to enroll malicious device"
+          },
+          {
+            "id": "S9.3",
+            "type": "Spoofing",
+            "description": "Phishing backend admin to approve rogue identity"
+          },
+          {
+            "id": "T9.1",
+            "type": "Tampering",
+            "description": "Modification of revocation list to retain compromised keys"
+          },
+          {
+            "id": "T9.2",
+            "type": "Tampering",
+            "description": "Tampering with key provisioning messages"
+          },
+          {
+            "id": "T9.3",
+            "type": "Tampering",
+            "description": "Compromise of update channel to deliver fake credentials"
+          },
+          {
+            "id": "R9.1",
+            "type": "Repudiation",
+            "description": "CA claims no record of malicious issuance"
+          },
+          {
+            "id": "R9.2",
+            "type": "Repudiation",
+            "description": "Non-persistent logs obscure key lifecycle events"
+          },
+          {
+            "id": "R9.3",
+            "type": "Repudiation",
+            "description": "Lack of audit trails for revocation actions"
+          },
+          {
+            "id": "I9.1",
+            "type": "Information Disclosure",
+            "description": "Access to CA logs exposes issued identities"
+          },
+          {
+            "id": "I9.2",
+            "type": "Information Disclosure",
+            "description": "Misconfigured dashboard reveals key enrollment data"
+          },
+          {
+            "id": "I9.3",
+            "type": "Information Disclosure",
+            "description": "API returns active certificate list without access control"
+          },
+          {
+            "id": "D9.1",
+            "type": "Denial of Service",
+            "description": "Certificate issuance system overloaded by bogus requests"
+          },
+          {
+            "id": "D9.2",
+            "type": "Denial of Service",
+            "description": "DoS against OCSP responder delays revocation checks"
+          },
+          {
+            "id": "D9.3",
+            "type": "Denial of Service",
+            "description": "Key rotation flood affects downstream systems"
+          },
+          {
+            "id": "E9.1",
+            "type": "Elevation of Privilege",
+            "description": "Backend vulnerability allows root access to PKI subsystem"
+          },
+          {
+            "id": "E9.2",
+            "type": "Elevation of Privilege",
+            "description": "Compromise of signing key server grants CA control"
+          },
+          {
+            "id": "E9.3",
+            "type": "Elevation of Privilege",
+            "description": "Privileged access exploited to forge revocation entries"
+          }
+        ]
+      },
+      "rsu_trust_components": {
+        "category": "RSU Trust Components",
+        "threats": [
+          {
+            "id": "S10.1",
+            "type": "Spoofing",
+            "description": "Fake RSU presents valid pseudonym certificate"
+          },
+          {
+            "id": "S10.2",
+            "type": "Spoofing",
+            "description": "RSU clones another node's identity"
+          },
+          {
+            "id": "S10.3",
+            "type": "Spoofing",
+            "description": "Replay of previously valid RSU broadcasts"
+          },
+          {
+            "id": "T10.1",
+            "type": "Tampering",
+            "description": "Malicious update changes RSU validation logic"
+          },
+          {
+            "id": "T10.2",
+            "type": "Tampering",
+            "description": "Message header tampering changes RSU's decision path"
+          },
+          {
+            "id": "T10.3",
+            "type": "Tampering",
+            "description": "Injection of unsigned RSU messages"
+          },
+          {
+            "id": "R10.1",
+            "type": "Repudiation",
+            "description": "RSU log altered to omit unauthorised relays"
+          },
+          {
+            "id": "R10.2",
+            "type": "Repudiation",
+            "description": "Repudiation of false location report"
+          },
+          {
+            "id": "R10.3",
+            "type": "Repudiation",
+            "description": "RSU denies participating in broadcast session"
+          },
+          {
+            "id": "I10.1",
+            "type": "Information Disclosure",
+            "description": "RSU debug interface leaks traffic and ID data"
+          },
+          {
+            "id": "I10.2",
+            "type": "Information Disclosure",
+            "description": "Plaintext diagnostics expose vehicle identities"
+          },
+          {
+            "id": "I10.3",
+            "type": "Information Disclosure",
+            "description": "RSU-to-cloud link unencrypted, leaks usage data"
+          },
+          {
+            "id": "D10.1",
+            "type": "Denial of Service",
+            "description": "RSU overwhelmed by fake broadcast traffic"
+          },
+          {
+            "id": "D10.2",
+            "type": "Denial of Service",
+            "description": "Denial of RSU response in intersection coordination"
+          },
+          {
+            "id": "D10.3",
+            "type": "Denial of Service",
+            "description": "Channel flooding disrupts message forwarding"
+          },
+          {
+            "id": "E10.1",
+            "type": "Elevation of Privilege",
+            "description": "Exploitation of RSU stack vulnerability for code execution"
+          },
+          {
+            "id": "E10.2",
+            "type": "Elevation of Privilege",
+            "description": "RSU root access via exposed service port"
+          },
+          {
+            "id": "E10.3",
+            "type": "Elevation of Privilege",
+            "description": "Privilege escalation using firmware bug in RSU"
+          }
+        ]
+      }
+    }
+}
